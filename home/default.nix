@@ -125,7 +125,6 @@ in {
     # openfortivpn
     # networkmanager-fortisslvpn
     networkmanagerapplet
-    adbfs-rootless
     # guitarix
 
     # Moved from configuration.nix

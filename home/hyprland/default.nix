@@ -9,15 +9,13 @@
   hyprland_config = builtins.readFile ./hyprland.lua;
 in {
   imports = [
-    hyprland.homeManagerModules.default
   ];
 
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = true;
     configType = "lua";
-    # package = hyprland.packages.${pkgs.system}.hyprland;
-    package = null;
+    package = hyprland.packages.${pkgs.system}.hyprland;
     portalPackage = null;
     plugins = [
       # hy3.packages.${pkgs.system}.default

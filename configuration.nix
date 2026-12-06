@@ -469,6 +469,11 @@ in {
       inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland
     ];
   };
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend"; # lid closed, no external monitor: suspend
+    HandleLidSwitchDocked = "ignore"; # lid closed, external monitor connected: do nothing
+    HandleLidSwitchExternalPower = "suspend"; # on AC without a dock: set to "ignore" to never suspend on power
+  };
   users = {
     # Define a user account. Don't forget to set a password with ‘passwd’.
     users.prometheus = {
@@ -517,6 +522,7 @@ in {
     settings = {
       FIREFLY_III_URL = "http://firefly.home:6767";
       VANITY_URL = "http://firefly.home:6767";
+      # FIREFLY_III_ACCESS_TOKEN_FILE = "/var/secrets/firefly-importer-token.txt";
     };
   };
 

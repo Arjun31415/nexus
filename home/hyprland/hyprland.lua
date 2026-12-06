@@ -15,7 +15,53 @@ local mainMod = "SUPER"
 
 hl.monitor({ output = "eDP-1", mode = "highres", position = "auto", scale = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+local INTERNAL = "eDP-1"
+local saved = nil -- layout snapshot, taken right before the panel is disabled
 
+local function snapshot()
+	local snap = {}
+	for _, m in ipairs(hl.get_monitors()) do
+		snap[#snap + 1] = {
+			name = m.name,
+			x = m.x,
+			y = m.y,
+			w = m.width,
+			h = m.height,
+			hz = m.refresh_rate,
+			scale = m.scale,
+		}
+	end
+	return snap
+end
+
+local function restore(snap)
+	for _, m in ipairs(snap) do
+		hl.monitor({
+			output = m.name,
+			mode = (m.w and m.h and m.hz) and string.format("%dx%d@%.2f", m.w, m.h, m.hz) or "preferred",
+			position = (m.x and m.y) and string.format("%.0fx%.0f", m.x, m.y) or "auto",
+			scale = m.scale or 1,
+			disabled = false,
+		})
+	end
+end
+
+hl.bind("switch:on:Lid Switch", function() -- lid closed
+	-- only if the panel is active and at least one other monitor is too
+	if #hl.get_monitors() > 1 and hl.get_monitor(INTERNAL) ~= nil then
+		saved = snapshot()
+		hl.monitor({ output = INTERNAL, disabled = true })
+	end
+end, { locked = true })
+
+hl.bind("switch:off:Lid Switch", function() -- lid opened
+	if saved then
+		restore(saved)
+		saved = nil
+	else
+		hl.monitor({ output = INTERNAL, mode = "preferred", position = "auto", scale = 1, disabled = false })
+	end
+end, { locked = true }) 
 -------------------
 ---- AUTOSTART ----
 -------------------
