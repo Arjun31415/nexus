@@ -89,7 +89,10 @@ in {
     pastebinit
     # mtpfs
     fastfetch
-    libreoffice-fresh
+    wordcraft
+    gridcraft
+    pdfcraft
+    deckcraft
     inputs.hypr-contrib.packages.${pkgs.system}.grimblast
     powertop
     cliphist
