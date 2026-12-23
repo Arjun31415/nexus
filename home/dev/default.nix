@@ -32,7 +32,7 @@ in {
     # tex
     pandoc
     (python311.withPackages python-pkgs)
-    neovide
+    # neovide
     tree-sitter
     fzf
     typst
